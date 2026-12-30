@@ -44,6 +44,12 @@ Sau în VS Code: Ctrl+Shift+P → `Rojo: Open menu` → `default.project.json`.
 Apoi în Studio: pluginul Rojo → portul **34873** → Connect.
 
 
+## Logo-urile nu se refolosesc
+
+Logo-urile și numele Start ONG, Kaufland, Act for Tomorrow, Asociația TAB și Punctul IT apar în joc
+doar pentru că proiectul a fost făcut împreună cu ei. **Nu sunt open source și nu ai voie să le
+folosești.** Dacă publici o versiune a ta, scoate-le din joc.
+
 ## Licență
 
 Cod: MIT. Modele, imagini și texte: CC BY 4.0. Detalii și excepții: [LICENTE.md](LICENTE.md).

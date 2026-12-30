@@ -5,8 +5,10 @@ Nu trebuie să știi programare.
 
 1. Descarcă `AI-Explorers.rbxl` și `AI-Explorers-Arena.rbxl` de la [ultima versiune](https://github.com/punctul-it/ai-explorers/releases/latest).
 2. Deschide `AI-Explorers.rbxl` în Studio și apasă **Play**. Jocul merge direct în Studio.
-3. Ca să-l pui online: **File → Publish to Roblox As → Create new experience**.
-4. Ca să se salveze progresul și în Studio: **Game Settings → Security → Enable Studio Access
+3. Înainte să-l pui online, scoate logo-urile partenerilor și ale autorilor. Nu ai voie să le
+   folosești; vezi [LICENTE.md](LICENTE.md).
+4. Ca să-l pui online: **File → Publish to Roblox As → Create new experience**.
+5. Ca să se salveze progresul și în Studio: **Game Settings → Security → Enable Studio Access
    to API Services**. În jocul publicat, salvarea merge singură.
 
 ## Arena (quiz pentru 2–10 copii)
