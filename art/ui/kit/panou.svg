@@ -1,0 +1,32 @@
+<!-- Cadrul de panou (9-slice): colțuri tăiate, margine cyan luminoasă și, în stânga sus și
+     dreapta jos, parantezele din logo-ul Punctul IT (└ ┐). Sub panou e o umbră moale, ca
+     să pară că plutește deasupra jocului. Marginea de 16px din jur e pentru strălucire, iar
+     jos e mai mare (40px), pentru umbră.
+     În Roblox: SliceCenter = Rect(72, 72, 184, 184) (colțurile, cu tot cu paranteze și
+     umbră, rămân neîntinse). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="280" viewBox="0 0 256 280">
+  <defs>
+    <linearGradient id="fundal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1D2840"/>
+      <stop offset="1" stop-color="#121826"/>
+    </linearGradient>
+    <filter id="stralucire" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="umbra" x="-20%" y="-20%" width="140%" height="150%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <!-- umbra, puțin mai jos decât panoul -->
+  <path d="M40 30 H216 L240 54 V230 L216 254 H40 L16 230 V54 Z" fill="#050A14" opacity="0.55" filter="url(#umbra)"/>
+  <!-- corpul panoului, cu colțurile tăiate la 45° -->
+  <path d="M40 16 H216 L240 40 V216 L216 240 H40 L16 216 V40 Z" fill="url(#fundal)"/>
+  <!-- reflexie fină sus, ca panoul să pară din sticlă -->
+  <path d="M44 20 H212 L226 34 H30 Z" fill="#FFFFFF" opacity="0.05"/>
+  <!-- marginea cyan, luminoasă -->
+  <path d="M40 16 H216 L240 40 V216 L216 240 H40 L16 216 V40 Z" fill="none" stroke="#50DCFF" stroke-width="2.5" opacity="0.85" filter="url(#stralucire)"/>
+  <!-- parantezele din logo: └ în stânga jos a colțului din stânga sus, ┐ în dreapta jos -->
+  <path d="M16 70 V40 L40 16 H70" fill="none" stroke="#50DCFF" stroke-width="5" stroke-linecap="square" filter="url(#stralucire)"/>
+  <path d="M240 186 V216 L216 240 H186" fill="none" stroke="#50DCFF" stroke-width="5" stroke-linecap="square" filter="url(#stralucire)"/>
+</svg>

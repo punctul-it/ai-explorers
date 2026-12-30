@@ -1,0 +1,18 @@
+<!-- Umplerea barei de progres (9-slice): cyan luminos, cu reflexie sus.
+     În Roblox: SliceCenter = Rect(12, 10, 108, 14). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="24" viewBox="0 0 120 24">
+  <defs>
+    <linearGradient id="umplere" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9BEEFF"/>
+      <stop offset="1" stop-color="#2FC0F0"/>
+    </linearGradient>
+    <filter id="stralucire" x="-10%" y="-60%" width="120%" height="220%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feFlood flood-color="#50DCFF" flood-opacity="0.7"/>
+      <feComposite in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="4" y="6" width="112" height="12" rx="6" fill="url(#umplere)" filter="url(#stralucire)"/>
+  <rect x="8" y="7.5" width="104" height="3" rx="1.5" fill="#FFFFFF" opacity="0.5"/>
+</svg>

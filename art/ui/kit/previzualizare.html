@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- Previzualizarea kitului de UI: fiecare element pe fundal de joc, întins la mai multe
+     mărimi cu „border-image” (face exact ce face 9-slice în Roblox: colțurile rămân la fel,
+     marginile și mijlocul se întind), plus machete compuse (fereastra „Vrei să începi?” și
+     rândurile de statistici). Se deschide printr-un server local (imaginile sunt relative). -->
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Kit UI Punctul IT</title>
+<!-- Doar fonturi care există și în Roblox (Enum.Font / Font.new), ca previzualizarea să fie fidelă -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700;900&family=Michroma&family=Fredoka:wght@500;600&family=Nunito:wght@600;800&family=Sarpanch:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --cyan: #50DCFF; --bleumarin: #121826; --text: #EEF3F8; }
+  body { margin: 0; padding: 28px; background: radial-gradient(circle at 30% 20%, #2B4C7E, #0B1020 70%); color: var(--text);
+         font-family: "Segoe UI", system-ui, sans-serif; min-height: 100vh; }
+  h1 { font-size: 20px; margin: 0 0 4px; } p.nota { margin: 0 0 18px; opacity: .7; font-size: 13px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; margin: 30px 0 12px; }
+  .rand { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .original { background: repeating-conic-gradient(#0003 0 25%, transparent 0 50%) 0 0 / 16px 16px; }
+
+  .panou { border: 72px solid transparent; border-image: url(panou.svg) 72 fill / 72px; box-sizing: border-box; }
+  /* conținutul intră în marginea panoului, dar ocolește parantezele din colțuri */
+  .panou > .continut { margin: -38px -34px; }
+  /* textul stă centrat pe fața butonului (fără marginea închisă de jos) */
+  .buton { position: relative; border: 30px solid transparent; border-image: url(buton-principal.svg) 30 34 fill / 30px 34px; box-sizing: border-box;
+           color: var(--bleumarin); font-size: 17px; }
+  .buton.secundar { border-image-source: url(buton-secundar.svg); color: var(--cyan); }
+  .buton b { position: absolute; inset: -30px -34px -26px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .fila { position: relative; border: 20px solid transparent; border-image: url(fila.svg) 20 22 fill / 20px 22px; box-sizing: border-box;
+          display: inline-block; color: var(--cyan); font-size: 13px; }
+  .fila.aleasa { border-image-source: url(fila-aleasa.svg); color: var(--bleumarin); }
+  .fila b { position: absolute; inset: -20px -22px; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+
+  /* Variantele de font (toate există în Roblox) */
+  .fontA { font-family: "Titillium Web", sans-serif; font-weight: 600; }
+  .fontA h3 { font-weight: 900; letter-spacing: .01em; } .fontA .buton b, .fontA .fila b { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .fontB { font-family: "Titillium Web", sans-serif; font-weight: 600; }
+  .fontB h3 { font-family: "Michroma", sans-serif; font-size: 19px; letter-spacing: .02em; }
+  .fontB .buton b, .fontB .fila b { font-family: "Michroma", sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
+  .fontC { font-family: "Nunito", sans-serif; font-weight: 600; }
+  .fontC h3 { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 25px; }
+  .fontC .buton b, .fontC .fila b { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 19px; }
+  .fontC .fila b { font-size: 14px; }
+  .eticheta-varianta { font: 700 13px "Segoe UI", sans-serif; color: var(--cyan); margin: 0 0 6px; }
+  .varianta h3 { text-shadow: 0 0 12px #50DCFF55; }
+  .cifre { font-family: "Sarpanch", sans-serif; font-weight: 700; }
+  .bara { height: 24px; border: 10px solid transparent; border-image: url(bara-fundal.svg) 10 12 fill / 10px 12px; box-sizing: border-box; position: relative; }
+  .bara i { position: absolute; left: -12px; top: -10px; bottom: -10px; border: 10px solid transparent;
+            border-image: url(bara-umplere.svg) 10 12 fill / 10px 12px; box-sizing: border-box; min-width: 24px; }
+
+  /* Machetele */
+  .oferta h3 { margin: 0 0 6px; font-size: 22px; } .oferta p { margin: 0 0 4px; opacity: .8; font-size: 14px; }
+  .oferta .nivel { margin: 8px 0 14px; } .oferta .butoane { display: flex; gap: 12px; }
+  .stat { display: grid; grid-template-columns: 34px 90px 1fr 34px; align-items: center; gap: 10px; margin: 6px 0; }
+  .stat img { width: 34px; height: 34px; } .stat span { font-weight: 700; } .stat em { font-style: normal; font-family: "Sarpanch", sans-serif; font-weight: 700; font-size: 19px; color: var(--cyan); text-align: right; }
+  .stat span { font-size: 17px; }
+</style>
+</head>
+<body>
+  <h1>Kit UI Punctul IT</h1>
+  <p class="nota">Fiecare element e întins ca în Roblox (9-slice): colțurile rămân la fel, restul se întinde.</p>
+
+  <h2>Machetă: fereastra „Vrei să începi?”, în 3 variante de font</h2>
+  <div class="rand" style="align-items:flex-start">
+    <div class="varianta fontA">
+      <div class="eticheta-varianta">A · Titillium Web (tehnic, ușor de citit)</div>
+      <div class="panou oferta" style="width:420px;height:250px"><div class="continut">
+        <h3>Cursa pe comenzi</h3>
+        <p>Robotul face fix ce-i zici. Fix!</p>
+        <div class="nivel"><span class="fila" style="width:150px;height:40px"><b>Nivelul 2 din 6</b></span></div>
+        <div class="butoane">
+          <div class="buton secundar" style="width:160px;height:66px"><b>Nu acum</b></div>
+          <div class="buton" style="width:160px;height:66px"><b>Începe!</b></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="varianta fontB">
+      <div class="eticheta-varianta">B · Michroma + Titillium (sci-fi, lat)</div>
+      <div class="panou oferta" style="width:420px;height:250px"><div class="continut">
+        <h3>Cursa pe comenzi</h3>
+        <p>Robotul face fix ce-i zici. Fix!</p>
+        <div class="nivel"><span class="fila" style="width:215px;height:40px"><b>Nivelul 2 din 6</b></span></div>
+        <div class="butoane">
+          <div class="buton secundar" style="width:160px;height:66px"><b>Nu acum</b></div>
+          <div class="buton" style="width:160px;height:66px"><b>Începe!</b></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="varianta fontC">
+      <div class="eticheta-varianta">C · Fredoka + Nunito (rotunjit, prietenos)</div>
+      <div class="panou oferta" style="width:420px;height:250px"><div class="continut">
+        <h3>Cursa pe comenzi</h3>
+        <p>Robotul face fix ce-i zici. Fix!</p>
+        <div class="nivel"><span class="fila" style="width:150px;height:40px"><b>Nivelul 2 din 6</b></span></div>
+        <div class="butoane">
+          <div class="buton secundar" style="width:160px;height:66px"><b>Nu acum</b></div>
+          <div class="buton" style="width:160px;height:66px"><b>Începe!</b></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+
+  <h2>Machetă: statistici (Titillium + cifre Sarpanch)</h2>
+  <div class="panou fontA" style="width:460px;height:300px"><div class="continut">
+    <div class="stat"><img src="../iconite/Scan.png"><span>Scan</span><div class="bara"><i style="width:30%"></i></div><em>26</em></div>
+    <div class="stat"><img src="../iconite/Brain.png"><span>Brain</span><div class="bara"><i style="width:36%"></i></div><em>33</em></div>
+    <div class="stat"><img src="../iconite/Balance.png"><span>Balance</span><div class="bara"><i style="width:22%"></i></div><em>20</em></div>
+    <div class="stat"><img src="../iconite/Precision.png"><span>Precision</span><div class="bara"><i style="width:19%"></i></div><em>17</em></div>
+    <div class="stat"><img src="../iconite/Shield.png"><span>Shield</span><div class="bara"><i style="width:19%"></i></div><em>17</em></div>
+  </div></div>
+
+  <h2>Cadrul de panou</h2>
+  <div class="rand">
+    <img class="original" src="panou.svg" width="256" height="256" alt="panou">
+    <div class="panou" style="width:420px;height:200px"></div>
+  </div>
+
+  <h2>Butoane</h2>
+  <div class="rand">
+    <img class="original" src="buton-principal.svg" width="240" height="88" alt="principal">
+    <img class="original" src="buton-secundar.svg" width="240" height="88" alt="secundar">
+    <div class="buton" style="width:320px;height:74px"><b>Dă drumul valului!</b></div>
+    <div class="buton secundar" style="width:160px;height:64px"><b>Gata</b></div>
+  </div>
+
+  <h2>File</h2>
+  <div class="rand">
+    <span class="fila aleasa" style="width:90px;height:44px"><b>Cap</b></span>
+    <span class="fila" style="width:90px;height:44px"><b>Față</b></span>
+    <span class="fila" style="width:90px;height:44px"><b>Corp</b></span>
+    <span class="fila" style="width:110px;height:44px"><b>Culoare</b></span>
+  </div>
+
+  <h2>Bara de progres</h2>
+  <div style="width:360px"><div class="bara"><i style="width:65%"></i></div></div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Conceptul hărții alese: Stația Neuron, o stație spațială în formă de neuron.
+     Planul de sus, vederea din lateral, cum arată fiecare modul și lista de piese de
+     modelat în Blender. Doar schițe de discutat; nimic de aici nu e încă în joc. -->
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stația Neuron</title>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Michroma&display=swap" rel="stylesheet">
+<style>
+  :root { --cyan:#50DCFF; --bg:#05080F; --pan:#111827; --text:#EEF3F8; --gri:#9AA8BC;
+          --scan:#50DCFF; --brain:#6EC85A; --balance:#F5CD3C; --precision:#C07CFF; --shield:#FF5A6E; --arena:#FF9A3C; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--text); font:15px/1.5 "Titillium Web",sans-serif; }
+  main { max-width:1000px; margin:0 auto; }
+  h1 { font:20px Michroma; margin:8px 0 4px; }
+  h2 { font:15px Michroma; color:var(--cyan); margin:0 0 6px; }
+  p { margin:0 0 10px; } .gri { color:var(--gri); }
+  .card { background:var(--pan); border:1px solid #50dcff44; border-radius:10px; padding:16px; margin:18px 0; }
+  svg { width:100%; height:auto; display:block; border-radius:8px; margin:8px 0 12px; }
+  svg text { font-family:"Titillium Web"; font-weight:700; }
+  .module { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; }
+  .modul { background:#0B111E; border-radius:8px; padding:12px; border-left:4px solid var(--c); }
+  .modul b { font:12px Michroma; color:var(--c); display:block; margin-bottom:4px; }
+  ol, ul { margin:0; padding-left:20px; }
+  li { margin-bottom:4px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Stația Neuron</h1>
+<p class="gri">O stație spațială pe orbită în jurul unei planete albastre, construită ca un neuron: un nucleu central (baza) și brațe (axoni) spre module, câte unul pentru fiecare zonă. Prin geamuri mari se văd spațiul, planeta, stelele și alte sateliți. Totul e alb și metalic, cu lumini cyan, iar fiecare modul are culoarea zonei lui.</p>
+
+<div class="card">
+<h2>1 · Planul, văzut de sus</h2>
+<svg viewBox="0 0 800 520">
+  <defs>
+    <radialGradient id="spatiu" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#0E1830"/><stop offset="1" stop-color="#03050B"/></radialGradient>
+    <radialGradient id="nucleu"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#DDE6F2"/><stop offset="1" stop-color="#9FB0C8"/></radialGradient>
+    <filter id="lum"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="520" fill="url(#spatiu)"/>
+  <g fill="#fff" opacity=".6"><circle cx="40" cy="40" r="1.3"/><circle cx="160" cy="90" r="1"/><circle cx="740" cy="50" r="1.5"/><circle cx="700" cy="160" r="1"/><circle cx="60" cy="470" r="1.2"/><circle cx="260" cy="500" r="1"/><circle cx="560" cy="30" r="1"/><circle cx="770" cy="420" r="1.3"/></g>
+  <!-- inelul exterior (coridor de observație), cu scutul -->
+  <circle cx="400" cy="260" r="215" fill="none" stroke="#28354F" stroke-width="22"/>
+  <circle cx="400" cy="260" r="215" fill="none" stroke="#50DCFF" stroke-width="2" stroke-dasharray="4 10" opacity=".7"/>
+  <!-- axonii (tuneluri de sticlă) -->
+  <g stroke="#3A4C74" stroke-width="16" stroke-linecap="round">
+    <line x1="400" y1="260" x2="400" y2="75"/><line x1="400" y1="260" x2="562" y2="167"/><line x1="400" y1="260" x2="562" y2="353"/>
+    <line x1="400" y1="260" x2="400" y2="445"/><line x1="400" y1="260" x2="238" y2="353"/><line x1="400" y1="260" x2="238" y2="167"/>
+  </g>
+  <g stroke="var(--cyan)" stroke-width="2" opacity=".8" filter="url(#lum)">
+    <line x1="400" y1="260" x2="400" y2="75"/><line x1="400" y1="260" x2="562" y2="167"/><line x1="400" y1="260" x2="562" y2="353"/>
+    <line x1="400" y1="260" x2="400" y2="445"/><line x1="400" y1="260" x2="238" y2="353"/><line x1="400" y1="260" x2="238" y2="167"/>
+  </g>
+  <!-- nucleul: baza -->
+  <circle cx="400" cy="260" r="62" fill="url(#nucleu)"/>
+  <circle cx="400" cy="260" r="62" fill="none" stroke="var(--cyan)" stroke-width="3" filter="url(#lum)"/>
+  <circle cx="400" cy="260" r="22" fill="var(--cyan)" opacity=".5" filter="url(#lum)"/>
+  <text x="400" y="250" text-anchor="middle" fill="#0B1020" font-size="14">NUCLEU</text>
+  <text x="400" y="290" text-anchor="middle" fill="#0B1020" font-size="11">spawn · Atelier · hologramă</text>
+  <!-- modulele (dendrite): hexagoane -->
+  <g font-size="12" text-anchor="middle">
+    <g transform="translate(400 70)"><polygon points="-44,0 -22,-38 22,-38 44,0 22,38 -22,38" fill="#1A2440" stroke="var(--scan)" stroke-width="4" filter="url(#lum)"/><text y="-2" fill="var(--scan)">SCAN LAB</text><text y="14" fill="#9AA8BC" font-size="10">laborator</text></g>
+    <g transform="translate(568 163)"><polygon points="-44,0 -22,-38 22,-38 44,0 22,38 -22,38" fill="#1A2440" stroke="var(--brain)" stroke-width="4" filter="url(#lum)"/><text y="-2" fill="var(--brain)">BRAIN GYM</text><text y="14" fill="#9AA8BC" font-size="10">sală de antrenament</text></g>
+    <g transform="translate(568 357)"><polygon points="-44,0 -22,-38 22,-38 44,0 22,38 -22,38" fill="#1A2440" stroke="var(--balance)" stroke-width="4" filter="url(#lum)"/><text y="-2" fill="var(--balance)">BALANCE</text><text y="12" fill="var(--balance)">PARK</text><text y="26" fill="#9AA8BC" font-size="10">seră cu gravitație</text></g>
+    <g transform="translate(232 357)"><polygon points="-44,0 -22,-38 22,-38 44,0 22,38 -22,38" fill="#1A2440" stroke="var(--precision)" stroke-width="4" filter="url(#lum)"/><text y="-2" fill="var(--precision)">PRECISION</text><text y="12" fill="var(--precision)">TRACK</text><text y="26" fill="#9AA8BC" font-size="10">hangarul de drone</text></g>
+    <g transform="translate(232 163)"><polygon points="-44,0 -22,-38 22,-38 44,0 22,38 -22,38" fill="#1A2440" stroke="var(--shield)" stroke-width="4" filter="url(#lum)"/><text y="-2" fill="var(--shield)">SHIELD</text><text y="12" fill="var(--shield)">BASE</text><text y="26" fill="#9AA8BC" font-size="10">camera de comandă</text></g>
+    <!-- Arena: sfera de sub stație -->
+    <g transform="translate(400 452)"><circle r="40" fill="#1A2440" stroke="var(--arena)" stroke-width="4" filter="url(#lum)"/><text y="4" fill="var(--arena)">ARENA</text></g>
+  </g>
+  <text x="20" y="505" fill="#9AA8BC" font-size="12">Inelul exterior = coridor de observație cu geamuri spre planetă + scutul stației</text>
+</svg>
+<p class="gri">Toate modulele sunt la aceeași distanță de nucleu, deci drumurile sunt scurte, iar pe telefon ajungi oriunde în câteva secunde. Tunelurile au geamuri pe tavan și pe părți, ca să vezi spațiul tot timpul. Un modul încă blocat are ușa închisă, cu lumina roșie, și se deschide când treci lecția de dinainte.</p>
+</div>
+
+<div class="card">
+<h2>2 · Din lateral: stația pe orbită</h2>
+<svg viewBox="0 0 800 380">
+  <defs>
+    <linearGradient id="spatiu2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02040A"/><stop offset="1" stop-color="#0B1428"/></linearGradient>
+    <radialGradient id="planeta" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#4FA8FF"/><stop offset=".6" stop-color="#1B4C9C"/><stop offset="1" stop-color="#0A1E44"/></radialGradient>
+    <filter id="lum2"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="800" height="380" fill="url(#spatiu2)"/>
+  <g fill="#fff" opacity=".7"><circle cx="50" cy="30" r="1.2"/><circle cx="220" cy="60" r="1"/><circle cx="690" cy="40" r="1.4"/><circle cx="560" cy="110" r="1"/><circle cx="120" cy="150" r="1"/><circle cx="760" cy="180" r="1.2"/></g>
+  <!-- planeta jos -->
+  <circle cx="400" cy="900" r="620" fill="url(#planeta)"/>
+  <circle cx="400" cy="900" r="628" fill="none" stroke="#7FD4FF" stroke-width="10" opacity=".35" filter="url(#lum2)"/>
+  <!-- inelul, în perspectivă -->
+  <ellipse cx="400" cy="160" rx="300" ry="50" fill="none" stroke="#A9B8CC" stroke-width="16"/>
+  <ellipse cx="400" cy="160" rx="300" ry="50" fill="none" stroke="var(--cyan)" stroke-width="2" opacity=".8"/>
+  <!-- nucleul -->
+  <ellipse cx="400" cy="160" rx="70" ry="44" fill="#DDE6F2"/><ellipse cx="400" cy="145" rx="45" ry="18" fill="var(--cyan)" opacity=".5" filter="url(#lum2)"/>
+  <!-- module pe inel -->
+  <g>
+    <rect x="115" y="140" width="50" height="34" rx="6" fill="var(--shield)"/><rect x="635" y="140" width="50" height="34" rx="6" fill="var(--brain)"/>
+    <rect x="245" y="190" width="50" height="34" rx="6" fill="var(--precision)"/><rect x="505" y="190" width="50" height="34" rx="6" fill="var(--balance)"/>
+    <rect x="375" y="96" width="50" height="30" rx="6" fill="var(--scan)"/>
+  </g>
+  <!-- Arena, sub nucleu -->
+  <line x1="400" y1="204" x2="400" y2="245" stroke="#A9B8CC" stroke-width="10"/>
+  <circle cx="400" cy="270" r="30" fill="#1A2440" stroke="var(--arena)" stroke-width="4" filter="url(#lum2)"/>
+  <text x="440" y="275" fill="var(--arena)" font-size="13">Arena (sferă de sticlă)</text>
+  <!-- antena și panouri solare -->
+  <line x1="400" y1="116" x2="400" y2="40" stroke="#A9B8CC" stroke-width="4"/><circle cx="400" cy="38" r="6" fill="var(--cyan)" filter="url(#lum2)"/>
+  <rect x="20" y="148" width="70" height="22" fill="#23406E" stroke="#5B7BB0"/><rect x="710" y="148" width="70" height="22" fill="#23406E" stroke="#5B7BB0"/>
+  <text x="20" y="360" fill="#9AA8BC" font-size="12">Skybox: spațiu cu nebuloasă; planeta se vede mare prin toate geamurile</text>
+</svg>
+</div>
+
+<div class="card">
+<h2>3 · Ce e în fiecare modul</h2>
+<div class="module">
+  <div class="modul" style="--c:var(--cyan)"><b>Nucleul (baza)</b>Sală circulară cu dom de sticlă, care arată spațiul de deasupra. În mijloc e un nucleu de energie care pulsează, cu o hologramă a stației: vezi ce module ai deschis. Aici e spawn-ul, iar pe o platformă e Atelierul robotului.</div>
+  <div class="modul" style="--c:var(--scan)"><b>Scan Lab</b>Laborator curat, cu scanere, capsule de probe și ecrane holografice. Sacul de exemple și Găsește-mă stau pe două mese de laborator.</div>
+  <div class="modul" style="--c:var(--brain)"><b>Brain Gym</b>Sală de antrenament pentru roboți: pistă circulară, ținte care se aprind și un creier-procesor uriaș suspendat în mijloc.</div>
+  <div class="modul" style="--c:var(--balance)"><b>Balance Park</b>Seră spațială cu gravitație redusă: plante care plutesc, platforme care se înclină și turnurile de pază pe marginea unui drum.</div>
+  <div class="modul" style="--c:var(--precision)"><b>Precision Track</b>Hangarul de drone și nave mici: grila de comenzi e desenată pe podea, iar pe pereți sunt nave parcate. Ușa mare a hangarului dă spre spațiu.</div>
+  <div class="modul" style="--c:var(--shield)"><b>Shield Base</b>Camera de comandă a scutului stației: ecrane cu mesaje care vin din spațiu, iar prin geam se vede scutul energetic. Zidul de spam e chiar poarta scutului.</div>
+  <div class="modul" style="--c:var(--arena)"><b>Arena</b>Sferă de sticlă sub stație, cu planeta dedesubt: dueluri între roboți în mijlocul spațiului.</div>
+</div>
+</div>
+
+<div class="card">
+<h2>4 · Ce facem în Blender (pe rând)</h2>
+<ol>
+  <li><b>Kitul modular de stație:</b> panou de podea, perete, perete cu geam, colț, ușă glisantă (cu lumină verde sau roșie), tavan cu lumini, bucată de tunel (dreaptă și cotită), fereastră mare rotundă. Totul pe o grilă fixă (de exemplu 8×8 studs), ca piesele să se lipească perfect.</li>
+  <li><b>Nucleul:</b> sala cu dom, nucleul de energie, holograma stației.</li>
+  <li><b>Exteriorul:</b> inelul, panouri solare, antene, radiatoare. Se văd prin geamuri; fundalul poate fi mai simplu.</li>
+  <li><b>Recuzita pe module:</b> scanere, capsule, ecrane, lăzi de marfă, drone parcate, plante plutitoare, console de comandă.</li>
+  <li><b>Planeta și skybox-ul:</b> planeta ca model mare cu atmosferă, iar spațiul cu stele și nebuloasă ca skybox.</li>
+</ol>
+<p class="gri">Stilul: alb și gri deschis, detalii bleumarin, lumini cyan (ca la Punctul IT) și culoarea zonei pe fiecare modul. Modele low-poly, curate, cu muchii teșite, ca iconițele. Puține materiale, piese refolosite des, ca să meargă bine pe telefon.</p>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<!-- Schițe de interfață (ecran de telefon în landscape, 812x375) pentru a alege direcția
+     înainte de a construi în Studio: editorul de comenzi/filtre, Atelierul, meniul și camera
+     de la Zidul de spam. Doar machete; nimic de aici nu e folosit în joc. -->
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Schițe UI</title>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700;900&family=Michroma&family=Sarpanch:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --cyan:#50DCFF; --bl:#121826; --pan:#182030; --text:#EEF3F8; }
+  body { margin:0; padding:24px; background:#0B1020; color:var(--text); font-family:"Titillium Web",sans-serif; }
+  h1 { font:20px Michroma; margin:0 0 6px; } h2 { font:15px Michroma; color:var(--cyan); margin:34px 0 4px; }
+  p.n { margin:0 0 12px; opacity:.8; max-width:900px; }
+  .rand { display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start; }
+  .var { font:13px Michroma; color:var(--cyan); margin:0 0 6px; }
+  .tel { position:relative; width:812px; height:375px; border-radius:26px; overflow:hidden; border:3px solid #2a3550;
+         background:linear-gradient(#5aa7e8 0 38%, #dfe9f5 38% 100%); box-shadow:0 10px 30px #0008; }
+  .scena { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#123; font:700 13px "Titillium Web"; opacity:.55; }
+  .rbx { position:absolute; left:10px; top:8px; display:flex; gap:6px; } .rbx i { width:32px; height:32px; border-radius:50%; background:#111c; display:block; }
+  .rbx i:nth-child(2){ width:92px; border-radius:16px; }
+  .cadru { position:absolute; background:#182030ee; border:1.5px solid var(--cyan); box-shadow:0 0 10px #50dcff66;
+           clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px); }
+  .sarcina { left:50%; transform:translateX(-50%); top:8px; width:420px; padding:7px 14px; font:700 12px "Titillium Web"; }
+  .sarcina small { display:block; color:var(--cyan); font-weight:600; }
+  .chip { display:inline-flex; align-items:center; gap:6px; background:#1E2A44; border:1.5px solid #50dcff88; color:var(--text);
+          font:700 14px "Titillium Web"; padding:0 12px; height:46px; clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px); }
+  .chip b { font-size:20px; color:var(--cyan); }
+  .slot { width:46px; height:46px; border:1.5px dashed #50dcff66; display:inline-flex; align-items:center; justify-content:center; color:#50dcff88; font:700 12px Sarpanch; }
+  .slot.plin { border-style:solid; background:#1E2A44; color:var(--text); font:700 20px "Titillium Web"; }
+  .start { background:linear-gradient(#8CEBFF,#2BB8E8); color:var(--bl); font:13px Michroma; height:50px; padding:0 18px; display:inline-flex; align-items:center;
+           clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px); }
+  .tab { width:58px; display:inline-flex; flex-direction:column; align-items:center; gap:2px; font:700 11px "Titillium Web"; color:var(--cyan); }
+  .tab i { width:44px; height:44px; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:22px; background:#1E2A44; border:1.5px solid #50dcff66;
+           clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px); }
+  .tab.ales i { background:var(--cyan); color:var(--bl); } .tab.ales { color:var(--text); }
+  .cul { width:38px; height:38px; border-radius:50%; display:inline-block; border:3px solid #0B1020; box-shadow:0 0 0 2px #50dcff33; }
+  .cul.ales { box-shadow:0 0 0 3px var(--cyan), 0 0 10px var(--cyan); }
+  .rotund { width:54px; height:54px; border-radius:50%; background:#182030ee; border:2px solid var(--cyan); display:flex; align-items:center; justify-content:center; font-size:24px; box-shadow:0 0 10px #50dcff55; }
+  .eticheta-mica { font:10px Michroma; color:var(--cyan); text-align:center; margin-top:3px; }
+  svg text { font-family:"Titillium Web"; }
+  /* PC: ecran 16:9 (1920x1080 la jumătate); butoanele Roblox sunt tot în stânga sus */
+  .tel.pc { width:960px; height:540px; border-radius:10px; border-width:6px; border-color:#1a2233; }
+  .tasta { display:inline-block; min-width:14px; padding:0 3px; margin-left:4px; border:1px solid #50dcff99; border-radius:3px; font:700 10px Sarpanch; color:var(--cyan); text-align:center; }
+</style>
+</head>
+<body>
+<h1>Schițe UI: telefon și PC</h1>
+<p class="n">Fiecare schiță e arătată pe un telefon în landscape (812x375) și pe un monitor de PC (16:9). Cercurile negre din stânga sus sunt butoanele Roblox, care nu se pot muta pe niciunul dintre ele; nimic de-al nostru nu stă sub ele.</p>
+<p class="n">În Roblox, aceeași interfață se scalează singură (UIScale plus mărimi minime și maxime). Pe PC nu se face uriașă, ci rămâne o bară compactă jos, iar comenzile au și taste: 1–5 le adaugă, Enter pornește, Backspace scoate ultimul pas.</p>
+
+<h2>1. Editorul de comenzi / exemple / filtre (Cursa, Turnul, Zidul)</h2>
+<p class="n">Problema de acum: două coloane pe toată înălțimea, aproape goale, iar cea din stânga intră sub butoanele Roblox. Propun să mutăm totul jos, ca o bară de joc, iar scena să rămână liberă.</p>
+<div class="rand">
+  <div>
+    <div class="var">A · Bara de jos, pe două rânduri</div>
+    <div class="tel">
+      <div class="scena">[ scena: grila, robotul, steagul ]</div>
+      <div class="rbx"><i></i><i></i></div>
+      <div class="cadru sarcina">Nivelul 2/6: Colțul. Drumul cotește, zi-i tu!<small>3 puncte dacă reușești din 6 comenzi</small></div>
+      <div class="cadru" style="left:12px;right:12px;bottom:10px;height:120px;padding:10px 14px;">
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px">
+          <span style="font:11px Michroma;color:var(--cyan);width:88px">PROGRAM 3/8</span>
+          <span class="slot plin">⬆</span><span class="slot plin">⬆</span><span class="slot plin">↱</span><span class="slot">4</span><span class="slot">5</span><span class="slot">6</span><span class="slot">7</span><span class="slot">8</span>
+          <span style="flex:1"></span><span class="start">PORNEȘTE</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font:11px Michroma;color:var(--cyan);width:88px">COMENZI</span>
+          <span class="chip"><b>⬆</b>Înainte</span><span class="chip"><b>↰</b>Stânga</span><span class="chip"><b>↱</b>Dreapta</span><span class="chip"><b>⤴</b>Sari</span><span class="chip"><b>✋</b>Ia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="var">B · Comenzile în stânga (scurt), programul jos</div>
+    <div class="tel">
+      <div class="scena" style="padding-left:120px">[ scena ]</div>
+      <div class="rbx"><i></i><i></i></div>
+      <div class="cadru sarcina" style="margin-left:60px">Nivelul 2/6: Colțul. Drumul cotește, zi-i tu!<small>3 puncte dacă reușești din 6 comenzi</small></div>
+      <div class="cadru" style="left:12px;top:64px;width:120px;padding:10px;display:flex;flex-direction:column;gap:6px">
+        <span style="font:10px Michroma;color:var(--cyan)">COMENZI</span>
+        <span class="chip"><b>⬆</b>Înainte</span><span class="chip"><b>↰</b>Stânga</span><span class="chip"><b>↱</b>Dreapta</span>
+      </div>
+      <div class="cadru" style="left:150px;right:12px;bottom:10px;height:66px;padding:9px 14px;display:flex;gap:6px;align-items:center">
+        <span class="slot plin">⬆</span><span class="slot plin">⬆</span><span class="slot plin">↱</span><span class="slot">4</span><span class="slot">5</span><span class="slot">6</span><span class="slot">7</span><span class="slot">8</span>
+        <span style="flex:1"></span><span class="start">PORNEȘTE</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="rand" style="margin-top:18px">
+  <div>
+    <div class="var">A pe PC · aceeași bară, mai îngustă, pe centru, cu taste</div>
+    <div class="tel pc">
+      <div class="scena">[ scena mare: grila, robotul, steagul ]</div>
+      <div class="rbx"><i></i><i></i></div>
+      <div class="cadru sarcina" style="width:460px">Nivelul 2/6: Colțul. Drumul cotește, zi-i tu!<small>3 puncte dacă reușești din 6 comenzi</small></div>
+      <div class="cadru" style="left:50%;transform:translateX(-50%);width:720px;bottom:14px;height:120px;padding:10px 14px;">
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px">
+          <span style="font:11px Michroma;color:var(--cyan);width:88px">PROGRAM 3/8</span>
+          <span class="slot plin">⬆</span><span class="slot plin">⬆</span><span class="slot plin">↱</span><span class="slot">4</span><span class="slot">5</span><span class="slot">6</span><span class="slot">7</span><span class="slot">8</span>
+          <span style="flex:1"></span><span class="start">PORNEȘTE <span class="tasta" style="color:var(--bl);border-color:var(--bl)">ENTER</span></span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font:11px Michroma;color:var(--cyan);width:88px">COMENZI</span>
+          <span class="chip"><b>⬆</b>Înainte<span class="tasta">1</span></span><span class="chip"><b>↰</b>Stânga<span class="tasta">2</span></span><span class="chip"><b>↱</b>Dreapta<span class="tasta">3</span></span><span class="chip"><b>⤴</b>Sari<span class="tasta">4</span></span><span class="chip"><b>✋</b>Ia<span class="tasta">5</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="n" style="margin-top:10px">La Turn, cipurile ar fi exemplele colorate (cu cerc de culoare în loc de săgeată); la Zid, filtrele, cu câte o iconiță (🔑 parolă, 🎁 prea bun, ⏰ grabă, 🔗 link). Recomand <b>A</b>: totul la îndemâna degetelor mari, scena liberă.</p>
+
+<h2>2. Atelierul robotului</h2>
+<p class="n">Problema de acum: filele au text mic și ilizibil, iar culorile sunt dreptunghiuri mari cu text. Propun file cu iconițe mari (desenate în Blender, ca la statistici) și culorile ca buline rotunde, fără text.</p>
+<div class="rand">
+  <div>
+    <div class="var">Atelier nou</div>
+    <div class="tel">
+      <div class="scena" style="padding-left:340px">[ robotul tău, mare, se rotește ]</div>
+      <div class="rbx"><i></i><i></i></div>
+      <div class="cadru" style="left:12px;top:52px;bottom:10px;width:330px;padding:12px 14px;display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:8px"><span class="chip" style="flex:1;font-size:17px">MOV</span><span class="chip" style="font:11px Michroma;color:var(--cyan)">ALT NUME</span></div>
+        <div style="display:flex;justify-content:space-between">
+          <span class="tab"><i>▣</i>Cap</span><span class="tab"><i>◕</i>Față</span><span class="tab"><i>▮</i>Corp</span><span class="tab"><i>⚙</i>Mers</span><span class="tab"><i>⟟</i>Antenă</span><span class="tab ales"><i>🎨</i>Culoare</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;justify-items:center;padding:6px 0">
+          <span class="cul" style="background:#EBF0F5"></span><span class="cul ales" style="background:#4696F0"></span><span class="cul" style="background:#3CCDC8"></span><span class="cul" style="background:#6EC85A"></span><span class="cul" style="background:#F5CD3C"></span>
+          <span class="cul" style="background:#F58C37"></span><span class="cul" style="background:#E14646"></span><span class="cul" style="background:#F082BE"></span><span class="cul" style="background:#9664E1"></span><span class="cul" style="background:#6E7887"></span>
+        </div>
+        <span style="flex:1"></span>
+        <span class="start" style="justify-content:center">GATA!</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="var">Atelier pe PC · panou în dreapta, robotul pe centru</div>
+    <div class="tel pc">
+      <div class="scena" style="padding-right:380px">[ robotul tău, mare, se rotește cu mouse-ul ]</div>
+      <div class="rbx"><i></i><i></i></div>
+      <div class="cadru" style="right:20px;top:60px;bottom:20px;width:360px;padding:14px 16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:8px"><span class="chip" style="flex:1;font-size:17px">MOV</span><span class="chip" style="font:11px Michroma;color:var(--cyan)">ALT NUME</span></div>
+        <div style="display:flex;justify-content:space-between">
+          <span class="tab"><i>▣</i>Cap</span><span class="tab"><i>◕</i>Față</span><span class="tab"><i>▮</i>Corp</span><span class="tab"><i>⚙</i>Mers</span><span class="tab"><i>⟟</i>Antenă</span><span class="tab ales"><i>🎨</i>Culoare</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;justify-items:center;padding:6px 0">
+          <span class="cul" style="background:#EBF0F5"></span><span class="cul ales" style="background:#4696F0"></span><span class="cul" style="background:#3CCDC8"></span><span class="cul" style="background:#6EC85A"></span><span class="cul" style="background:#F5CD3C"></span>
+          <span class="cul" style="background:#F58C37"></span><span class="cul" style="background:#E14646"></span><span class="cul" style="background:#F082BE"></span><span class="cul" style="background:#9664E1"></span><span class="cul" style="background:#6E7887"></span>
+        </div>
+        <span style="flex:1"></span>
+        <span class="start" style="justify-content:center">GATA!</span>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="n" style="margin-top:10px">Pe telefon panoul e în stânga, dar sub banda butoanelor Roblox; pe PC stă în dreapta, ca în meniurile de personalizare din jocuri. Pe ambele, robotul rămâne mare, în centrul scenei.</p>
+
+<h2>3. Meniul (când nu ești într-o lecție)</h2>
+<p class="n">Problema de acum: două pastile cu text, lipite sub butoanele Roblox. Propun butoane rotunde cu iconițe, în partea dreaptă, unde nu stă nimic (pe telefon, jos-dreapta e butonul de sărit, deci le pun mai sus).</p>
+<div class="rand">
+  <div>
+    <div class="var">A · Butoane rotunde, dreapta sus</div>
+    <div class="tel">
+      <div class="scena">[ harta ]</div>
+      <div class="rbx"><i></i><i></i></div>
+      <div style="position:absolute;right:14px;top:14px;display:flex;gap:12px">
+        <div><div class="rotund">🤖</div><div class="eticheta-mica">ROBOT</div></div>
+        <div><div class="rotund">📊</div><div class="eticheta-mica">STATS</div></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="var">B · Cardul robotului, stânga mijloc (ca un avatar de joc)</div>
+    <div class="tel">
+      <div class="scena">[ harta ]</div>
+      <div class="rbx"><i></i><i></i></div>
+      <div class="cadru" style="left:12px;top:120px;padding:8px 12px;display:flex;gap:10px;align-items:center">
+        <div class="rotund" style="width:46px;height:46px">🤖</div>
+        <div><div style="font:13px Michroma">MOV</div><div style="font:700 14px Sarpanch;color:var(--cyan)">OVR 23</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="rand" style="margin-top:18px">
+  <div>
+    <div class="var">A pe PC · aceleași butoane, cu taste</div>
+    <div class="tel pc">
+      <div class="scena">[ harta ]</div>
+      <div class="rbx"><i></i><i></i></div>
+      <div style="position:absolute;right:20px;top:20px;display:flex;gap:14px">
+        <div><div class="rotund">🤖</div><div class="eticheta-mica">ROBOT <span class="tasta">R</span></div></div>
+        <div><div class="rotund">📊</div><div class="eticheta-mica">STATS <span class="tasta">T</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="n" style="margin-top:10px">La B, o atingere pe card deschide statisticile, iar de acolo ai butonul spre Atelier. Iconițele 🤖 📊 ar fi randate în Blender, în stilul celorlalte.</p>
+
+<h2>4. Camera de la Zidul de spam</h2>
+<p class="n">Problema de acum: camera de sus, în diagonală, cu zidul pe mijloc și nucleul uriaș în față. Două idei:</p>
+<div class="rand">
+  <div>
+    <div class="var">A · Din lateral, ca un joc de bandă</div>
+    <svg class="tel" viewBox="0 0 812 375" style="background:linear-gradient(#5aa7e8 0 45%, #dfe9f5 45%)">
+      <rect x="40" y="250" width="520" height="26" fill="#182030"/><rect x="40" y="248" width="520" height="4" fill="#50DCFF"/>
+      <rect x="560" y="150" width="26" height="126" fill="#EEF3F8" stroke="#50DCFF" stroke-width="3"/>
+      <rect x="120" y="200" width="90" height="50" fill="#fff" stroke="#50DCFF"/><text x="130" y="228" font-size="12">Mesaj nou...</text>
+      <rect x="300" y="200" width="90" height="50" fill="#fff" stroke="#50DCFF"/><text x="310" y="228" font-size="12">Ai câștigat!</text>
+      <circle cx="700" cy="230" r="40" fill="#50DCFF" opacity=".8"/><text x="672" y="295" font-size="13" fill="#123">BAZA</text>
+      <rect x="540" y="110" width="60" height="40" fill="#4696F0"/><text x="520" y="100" font-size="13" fill="#123">robotul de pază</text>
+      <text x="40" y="330" font-size="14" fill="#123">Mesajele vin de la stânga → zidul le oprește sau le lasă în bază (dreapta)</text>
+    </svg>
+  </div>
+  <div>
+    <div class="var">B · Din spatele robotului (ești paznicul)</div>
+    <svg class="tel" viewBox="0 0 812 375" style="background:linear-gradient(#5aa7e8 0 45%, #dfe9f5 45%)">
+      <polygon points="330,170 482,170 700,375 112,375" fill="#182030"/>
+      <rect x="370" y="150" width="72" height="44" fill="#fff" stroke="#50DCFF"/><text x="378" y="176" font-size="11">Mesaj...</text>
+      <rect x="340" y="215" width="130" height="78" fill="#fff" stroke="#50DCFF" stroke-width="2"/><text x="352" y="250" font-size="15">„Trimite-mi</text><text x="352" y="270" font-size="15">parola!”</text>
+      <rect x="250" y="300" width="312" height="18" fill="#50DCFF" opacity=".5"/><text x="340" y="314" font-size="12" fill="#123">ZIDUL (filtrele tale)</text>
+      <rect x="380" y="320" width="54" height="55" fill="#4696F0"/><text x="440" y="360" font-size="13" fill="#123">robotul tău, de spate</text>
+      <text x="20" y="30" font-size="14" fill="#123">Mesajele vin spre tine; cardul se face mare și se citește, apoi e blocat sau trece</text>
+    </svg>
+  </div>
+</div>
+<p class="n" style="margin-top:10px">Recomand <b>B</b>: mesajul vine spre copil și se citește mare, ca la un joc de „paznic la ușă”. La A, cardurile se văd mai mici.</p>
+
+<h2>5. Ochii robotului pe card</h2>
+<p class="n">Ochii robotului sunt desenați ca imagine pe ecranul lui, iar Roblox nu desenează astfel de imagini în poza de pe card. Soluția: fac ochii ca piese 3D mici și luminoase. Așa se văd peste tot, pe card, în Atelier și la previzualizări, fără să schimbe cum arată robotul în joc.</p>
+</body>
+</html>

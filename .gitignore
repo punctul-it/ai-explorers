@@ -1,0 +1,4 @@
+*.blend1
+*.lock
+sourcemap.json
+.env

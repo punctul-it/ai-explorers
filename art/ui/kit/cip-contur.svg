@@ -1,0 +1,12 @@
+﻿<!-- Conturul cyan al cipului (9-slice), pus peste cip.svg: îl leagă vizual de ramele
+     panourilor. Aceeași formă și aceleași dimensiuni ca cip.svg.
+     În Roblox (PNG-ul la rezoluție dublă): SliceCenter = Rect(32, 32, 208, 100), SliceScale 0.4. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+  <defs>
+    <filter id="stralucire" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M14 6 H106 L114 14 V50 L106 58 H14 L6 50 V14 Z" fill="none" stroke="#50DCFF" stroke-width="2" opacity="0.9" filter="url(#stralucire)"/>
+</svg>

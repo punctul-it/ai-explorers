@@ -1,0 +1,26 @@
+<!-- Gemul (imagine întreagă, nu 9-slice): o culoare din Atelier, ca o piatră prețioasă
+     tăiată în octogon (colțurile tăiate ale kitului). Desenat alb-gri, ca să primească
+     culoarea prin ImageColor3; fațetele și reflexia rămân vizibile pe orice culoare.
+     Jos are grosime și umbră. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="104" viewBox="0 0 96 104">
+  <defs>
+    <linearGradient id="fata" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#B9C1CD"/>
+    </linearGradient>
+    <filter id="umbra" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+  <path d="M30 18 H66 L86 38 V74 L66 94 H30 L10 74 V38 Z" fill="#000000" opacity="0.5" filter="url(#umbra)"/>
+  <!-- grosimea -->
+  <path d="M28 12 H68 L88 32 V72 L68 92 H28 L8 72 V32 Z" fill="#6E7888"/>
+  <!-- fața -->
+  <path d="M28 6 H68 L88 26 V66 L68 86 H28 L8 66 V26 Z" fill="url(#fata)"/>
+  <!-- fațetele: un octogon mai mic în mijloc și razele spre colțuri -->
+  <path d="M36 24 H60 L70 34 V58 L60 68 H36 L26 58 V34 Z" fill="#FFFFFF" opacity="0.35"/>
+  <path d="M28 6 L36 24 M68 6 L60 24 M88 26 L70 34 M88 66 L70 58 M68 86 L60 68 M28 86 L36 68 M8 66 L26 58 M8 26 L26 34"
+        stroke="#FFFFFF" stroke-width="1.5" opacity="0.5"/>
+  <!-- reflexia -->
+  <path d="M30 10 H52 L40 22 H24 Z" fill="#FFFFFF" opacity="0.9"/>
+</svg>

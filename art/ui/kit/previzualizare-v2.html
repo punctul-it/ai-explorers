@@ -1,0 +1,142 @@
+﻿<!doctype html>
+<!-- Previzualizarea pieselor noi din kit (cip, loc gol, tavă, gem, iconițele comenzilor),
+     așezate ca în joc: bara editorului și culorile din Atelier. Imită Roblox: 9-slice cu
+     border-image și colorarea prin ImageColor3 (înmulțire), făcută într-un canvas.
+     Se deschide printr-un server local (imaginile sunt relative), de ex. npx serve art/ui. -->
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Kit UI v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&family=Michroma&family=Sarpanch:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --cyan:#50DCFF; --text:#EEF3F8; }
+  body { margin:0; padding:24px; background:#0B1020; color:var(--text); font-family:"Titillium Web",sans-serif; }
+  .scena { position:relative; width:1100px; height:520px; border-radius:12px; overflow:hidden;
+           background:linear-gradient(#7fb8ec 0 30%, #dfe8f4 30% 100%); }
+  .p9 { position:absolute; box-sizing:border-box; border-style:solid; }
+  .rand { position:absolute; left:0; right:0; display:flex; align-items:center; gap:8px; }
+  .et { font:13px Michroma; color:var(--cyan); width:96px; flex:none; }
+  .cip { position:relative; height:52px; width:132px; flex:none; box-sizing:border-box; border-style:solid;
+         display:flex; align-items:center; justify-content:center; gap:6px; font:700 15px "Titillium Web"; }
+  .cip img.ic { width:22px; height:22px; }
+  .cip .contur { position:absolute; inset:-1px; box-sizing:border-box; border-style:solid; pointer-events:none; }
+  .loc { height:52px; width:60px; flex:none; box-sizing:border-box; border-style:solid; display:flex; align-items:center; justify-content:center;
+         font:700 16px Sarpanch; color:#50dcff88; }
+  .buton { box-sizing:border-box; border-style:solid; display:flex; align-items:center; justify-content:center; font:15px Michroma; color:#121826; }
+  .gem { width:64px; height:70px; position:relative; }
+  .gem img { position:absolute; inset:0; width:100%; height:100%; }
+  .grid { display:grid; grid-template-columns:repeat(5, 76px); gap:10px 8px; justify-content:center; }
+  .grid div.c { display:flex; flex-direction:column; align-items:center; font:700 13px "Titillium Web"; color:#aab9cd; }
+  .grid div.c.ales { color:var(--text); }
+</style>
+</head>
+<body>
+<div class="scena" id="scena"></div>
+<script>
+// Colorează o imagine ca în Roblox (ImageColor3 = înmulțire), păstrând transparența
+async function tint(src, hex) {
+  const img = new Image(); img.src = src; await img.decode();
+  const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+  const g = c.getContext("2d");
+  g.drawImage(img, 0, 0);
+  if (hex) {
+    g.globalCompositeOperation = "multiply"; g.fillStyle = hex; g.fillRect(0, 0, c.width, c.height);
+    g.globalCompositeOperation = "destination-in"; g.drawImage(img, 0, 0);
+  }
+  return c.toDataURL();
+}
+// 9-slice: slice = SliceCenter în pixelii PNG-ului (sus, dreapta, jos, stânga), scara = SliceScale
+function slice(el, url, [x0, y0, x1, y1], w, h, scara) {
+  el.style.borderImage = `url(${url}) ${y0} ${w - x1} ${h - y1} ${x0} fill`;
+  el.style.borderWidth = `${y0 * scara}px ${(w - x1) * scara}px ${(h - y1) * scara}px ${x0 * scara}px`;
+}
+const K = "png/";
+(async () => {
+  const s = document.getElementById("scena");
+  // Bara editorului
+  const bara = document.createElement("div"); bara.className = "p9";
+  Object.assign(bara.style, { left: "90px", right: "90px", bottom: "8px", height: "178px" });
+  slice(bara, K + "panou.png", [144, 144, 368, 368], 512, 560, 0.3);
+  s.appendChild(bara);
+  const interior = document.createElement("div");
+  Object.assign(interior.style, { position: "absolute", inset: "-20px -26px -24px -26px" });
+  bara.appendChild(interior);
+
+  const cip = await tint(K + "cip.png", "#243452");
+  const contur = K + "cip-contur.png";
+  const loc = K + "loc-gol.png";
+  const tava = K + "tava.png";
+
+  function tavaRand(top) {
+    const t = document.createElement("div"); t.className = "p9";
+    Object.assign(t.style, { left: "100px", right: top === 0 ? "196px" : "0", top: top + "px", height: "68px" });
+    slice(t, tava, [48, 48, 208, 80], 256, 128, 0.35);
+    interior.appendChild(t);
+    const r = document.createElement("div"); r.className = "rand";
+    Object.assign(r.style, { top: (top + 8) + "px", left: "110px", right: top === 0 ? "200px" : "10px" });
+    interior.appendChild(r);
+    return r;
+  }
+  const et1 = document.createElement("div"); et1.className = "et"; et1.style.cssText = "position:absolute;left:0;top:14px"; et1.innerHTML = "PROGRAM<br>3/6"; interior.appendChild(et1);
+  const et2 = document.createElement("div"); et2.className = "et"; et2.style.cssText = "position:absolute;left:0;top:102px"; et2.textContent = "COMENZI"; interior.appendChild(et2);
+  const r1 = tavaRand(0), r2 = tavaRand(84);
+
+  function faCip(parinte, text, icon, fundal, textCul) {
+    const d = document.createElement("div"); d.className = "cip";
+    slice(d, fundal, [48, 44, 192, 92], 240, 160, 0.5);
+    d.style.color = textCul || "#EEF3F8";
+    d.style.paddingBottom = "6px";
+    if (icon) { const i = document.createElement("img"); i.className = "ic"; i.src = icon; d.appendChild(i); }
+    d.appendChild(document.createTextNode(text));
+    const c = document.createElement("div"); c.className = "contur"; slice(c, contur, [48, 44, 192, 92], 240, 160, 0.5); d.appendChild(c);
+    parinte.appendChild(d); return d;
+  }
+  const ic = n => K + "comanda-" + n + ".png";
+  faCip(r1, "Înainte", ic("inainte"), cip).style.width = "112px";
+  faCip(r1, "Înainte", ic("inainte"), cip).style.width = "112px";
+  faCip(r1, "Dreapta", ic("dreapta"), cip).style.width = "112px";
+  for (const n of [4, 5, 6]) { const l = document.createElement("div"); l.className = "loc"; slice(l, loc, [48, 44, 192, 92], 240, 160, 0.5); l.textContent = n; r1.appendChild(l); }
+  faCip(r2, "Înainte", ic("inainte"), cip);
+  faCip(r2, "Stânga", ic("stanga"), cip);
+  faCip(r2, "Dreapta", ic("dreapta"), cip);
+  faCip(r2, "Sari", ic("sari"), cip);
+  faCip(r2, "Ia obiectul", ic("ia"), cip);
+
+  const pornire = document.createElement("div"); pornire.className = "buton";
+  Object.assign(pornire.style, { position: "absolute", right: "0", top: "-4px", width: "180px", height: "76px", paddingBottom: "14px" });
+  slice(pornire, K + "buton-principal.png", [68, 56, 412, 124], 480, 200, 0.5);
+  pornire.textContent = "PORNEȘTE"; interior.appendChild(pornire);
+
+  // Exemple colorate (Turn), pe altă bară
+  const bara2 = document.createElement("div"); bara2.className = "p9";
+  Object.assign(bara2.style, { left: "40px", top: "40px", width: "560px", height: "120px" });
+  slice(bara2, K + "panou.png", [144, 144, 368, 368], 512, 560, 0.3);
+  s.appendChild(bara2);
+  const rr = document.createElement("div"); rr.className = "rand"; rr.style.cssText = "top:14px;left:-6px"; bara2.appendChild(rr);
+  for (const [t, c, tc] of [["Exemplu roșu", "#E14646"], ["Exemplu albastru", "#4696F0"], ["Exemplu galben", "#F5CD3C", "#182030"]]) {
+    faCip(rr, t, null, await tint(K + "cip.png", c), tc).style.width = "150px";
+  }
+
+  // Culorile din Atelier
+  const at = document.createElement("div"); at.className = "p9";
+  Object.assign(at.style, { right: "40px", top: "24px", width: "440px", height: "300px" });
+  slice(at, K + "panou.png", [144, 144, 368, 368], 512, 560, 0.4);
+  s.appendChild(at);
+  const g = document.createElement("div"); g.className = "grid"; g.style.marginTop = "-10px"; at.appendChild(g);
+  const culori = [["Alb", "#EBF0F5"], ["Albastru", "#4696F0"], ["Turcoaz", "#3CCDC8"], ["Verde", "#6EC85A"], ["Galben", "#F5CD3C"],
+                  ["Portocaliu", "#F58C37"], ["Roșu", "#E14646"], ["Roz", "#F082BE"], ["Mov", "#9664E1"], ["Gri", "#6E7887"]];
+  for (const [n, c] of culori) {
+    const d = document.createElement("div"); d.className = "c" + (n === "Mov" ? " ales" : "");
+    const gm = document.createElement("div"); gm.className = "gem";
+    const i = document.createElement("img"); i.src = await tint(K + "gem.png", c); gm.appendChild(i);
+    if (n === "Mov") { const a = document.createElement("img"); a.src = K + "gem-ales.png"; gm.appendChild(a); }
+    d.appendChild(gm); d.appendChild(document.createTextNode(n)); g.appendChild(d);
+  }
+  const gata = document.createElement("div"); gata.className = "buton";
+  Object.assign(gata.style, { margin: "14px auto 0", width: "380px", height: "66px", paddingBottom: "14px" });
+  slice(gata, K + "buton-principal.png", [68, 56, 412, 124], 480, 200, 0.5);
+  gata.textContent = "GATA!"; at.appendChild(gata);
+})();
+</script>
+</body>
+</html>

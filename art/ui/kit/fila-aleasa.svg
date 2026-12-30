@@ -1,0 +1,18 @@
+<!-- Fila aleasă: plină cu cyan, cu o strălucire ușoară. Vezi fila.svg.
+     În Roblox: SliceCenter = Rect(22, 20, 98, 36). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="56" viewBox="0 0 120 56">
+  <defs>
+    <linearGradient id="umplere" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8CEBFF"/>
+      <stop offset="1" stop-color="#3CCBF5"/>
+    </linearGradient>
+    <filter id="stralucire" x="-15%" y="-40%" width="130%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feFlood flood-color="#50DCFF" flood-opacity="0.5"/>
+      <feComposite in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M18 8 H102 L112 18 V38 L102 48 H18 L8 38 V18 Z" fill="url(#umplere)" filter="url(#stralucire)"/>
+  <path d="M20 11 H100 L105 16 H15 Z" fill="#FFFFFF" opacity="0.4"/>
+</svg>

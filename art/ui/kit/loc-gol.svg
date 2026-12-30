@@ -1,0 +1,26 @@
+﻿<!-- Locul gol dintr-un program (9-slice): o adâncitură în panou, unde intră un cip.
+     Întunecat, cu umbră interioară sus și o linie de lumină jos (pare săpat în panou),
+     plus un contur cyan stins. Aceeași mărime ca cip.svg, ca pașii să stea exact în locuri.
+     În Roblox (PNG-ul la rezoluție dublă): SliceCenter = Rect(32, 32, 208, 100), SliceScale 0.4. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+  <defs>
+    <linearGradient id="adanc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#070B13"/>
+      <stop offset="1" stop-color="#101727"/>
+    </linearGradient>
+    <clipPath id="forma">
+      <path d="M14 6 H106 L114 14 V58 L106 66 H14 L6 58 V14 Z"/>
+    </clipPath>
+    <filter id="blur" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <path d="M14 6 H106 L114 14 V58 L106 66 H14 L6 58 V14 Z" fill="url(#adanc)"/>
+  <!-- umbra interioară de sus -->
+  <g clip-path="url(#forma)">
+    <rect x="0" y="-4" width="120" height="14" fill="#000000" opacity="0.7" filter="url(#blur)"/>
+  </g>
+  <!-- lumina de jos, pe buza adânciturii -->
+  <path d="M14 66 H106 L114 58 V61 L107 68 H13 L6 61 V58 Z" fill="#50DCFF" opacity="0.18"/>
+  <path d="M14 6 H106 L114 14 V58 L106 66 H14 L6 58 V14 Z" fill="none" stroke="#50DCFF" stroke-width="1.5" opacity="0.28"/>
+</svg>

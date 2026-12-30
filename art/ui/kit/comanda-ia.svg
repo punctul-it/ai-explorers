@@ -1,0 +1,8 @@
+<!-- Iconița comenzii „Ia obiectul” (albă): un clește de robot deasupra unei bile. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect x="27" y="4" width="10" height="14" fill="#FFFFFF"/>
+  <rect x="14" y="16" width="36" height="8" rx="2" fill="#FFFFFF"/>
+  <path d="M18 22 V34 L26 42" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 22 V34 L38 42" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="52" r="9" fill="#FFFFFF"/>
+</svg>

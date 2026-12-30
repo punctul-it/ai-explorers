@@ -1,0 +1,14 @@
+<!-- Inelul de selecție pentru gem.svg (aceeași mărime, pus peste): un octogon cyan,
+     luminos, puțin mai mare decât gemul, plus un semn de bifă în colț. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="104" viewBox="0 0 96 104">
+  <defs>
+    <filter id="stralucire" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M26 1 H70 L93 24 V68 L70 91 H26 L3 68 V24 Z" fill="none" stroke="#50DCFF" stroke-width="4" filter="url(#stralucire)"/>
+  <!-- bifa -->
+  <circle cx="80" cy="84" r="12" fill="#50DCFF"/>
+  <path d="M74 84 L78.5 88.5 L86 80" fill="none" stroke="#121826" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

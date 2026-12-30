@@ -1,0 +1,7 @@
+<!-- Fila / eticheta mică (9-slice): pentru filele din Atelier și etichete ca „Nivelul 2 din 6”.
+     Două variante în același stil: fila.svg (nealeasă) și fila-aleasa.svg (aleasă).
+     În Roblox: SliceCenter = Rect(22, 20, 98, 36). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="56" viewBox="0 0 120 56">
+  <path d="M18 8 H102 L112 18 V38 L102 48 H18 L8 38 V18 Z" fill="#182030"/>
+  <path d="M18 8 H102 L112 18 V38 L102 48 H18 L8 38 V18 Z" fill="none" stroke="#50DCFF" stroke-width="1.5" opacity="0.55"/>
+</svg>

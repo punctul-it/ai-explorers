@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- Schițe pentru noua hartă a jocului: patru variante văzute de sus, cu zonele
+     (Scan Lab, Brain Gym, Balance Park, Precision Track, Shield Base, Arena), baza de
+     pornire și drumurile dintre ele. Doar idei de discutat; nimic de aici nu e în joc. -->
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schițe hartă</title>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&family=Michroma&display=swap" rel="stylesheet">
+<style>
+  :root { --cyan:#50DCFF; --bg:#0B1020; --pan:#151C2C; --text:#EEF3F8; --gri:#9AA8BC;
+          --scan:#50DCFF; --brain:#6EC85A; --balance:#F5CD3C; --precision:#C07CFF; --shield:#FF5A6E; --arena:#FF9A3C; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--text); font:15px/1.5 "Titillium Web",sans-serif; }
+  main { max-width:1000px; margin:0 auto; }
+  h1 { font:20px Michroma; margin:8px 0 4px; }
+  h2 { font:16px Michroma; color:var(--cyan); margin:0 0 6px; }
+  p { margin:0 0 10px; }
+  .intro { color:var(--gri); }
+  .card { background:var(--pan); border:1px solid #50dcff44; border-radius:10px; padding:16px; margin:18px 0; }
+  svg { width:100%; height:auto; display:block; background:#0E1526; border-radius:8px; margin:8px 0 12px; }
+  svg text { font-family:"Titillium Web"; font-weight:700; }
+  .plusminus { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .plusminus div { background:#0E1526; border-radius:8px; padding:10px 12px; }
+  .plusminus b { font:12px Michroma; display:block; margin-bottom:4px; }
+  .plus b { color:#6EC85A; } .minus b { color:#FF7A8A; }
+  ul { margin:0; padding-left:18px; }
+  .legenda { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; color:var(--gri); }
+  .legenda span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; background:var(--c); vertical-align:-1px; }
+  @media (max-width:600px) { .plusminus { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Harta nouă: 4 variante</h1>
+<p class="intro">Acum harta e o placă plată, cu toate zonele pe același nivel: nu ai ce explora și nu vezi unde mergi mai departe. Mai jos sunt patru direcții, văzute de sus. Toate păstrează aceleași zone, dar le așază altfel. Toate sunt gândite și pentru telefon: drumuri scurte, repere mari și vizibile de departe.</p>
+<div class="legenda">
+  <span style="--c:var(--scan)">Scan Lab</span><span style="--c:var(--brain)">Brain Gym</span><span style="--c:var(--balance)">Balance Park</span>
+  <span style="--c:var(--precision)">Precision Track</span><span style="--c:var(--shield)">Shield Base</span><span style="--c:var(--arena)">Arena</span>
+  <span style="--c:#EEF3F8">Baza (spawn + Atelier)</span>
+</div>
+
+<!-- A: Insule plutitoare -->
+<div class="card">
+<h2>A · Arhipelagul de date (insule plutitoare)</h2>
+<p>Fiecare zonă e o insulă care plutește într-un cer de date, cu nori și fluxuri de lumină. Baza e insula din mijloc. Poduri de lumină duc spre celelalte insule și se aprind când deblochezi zona. Arena e insula cea mai sus, deasupra tuturor.</p>
+<svg viewBox="0 0 800 460">
+  <defs>
+    <radialGradient id="cer" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#1B2A4A"/><stop offset="1" stop-color="#0B1020"/></radialGradient>
+    <filter id="g"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="800" height="460" fill="url(#cer)"/>
+  <g opacity=".25" fill="#fff"><circle cx="60" cy="60" r="2"/><circle cx="720" cy="90" r="2"/><circle cx="640" cy="400" r="2"/><circle cx="120" cy="380" r="2"/><circle cx="380" cy="40" r="2"/></g>
+  <!-- poduri -->
+  <g stroke="var(--cyan)" stroke-width="5" stroke-linecap="round">
+    <line x1="400" y1="250" x2="190" y2="140"/><line x1="400" y1="250" x2="610" y2="140"/>
+    <line x1="400" y1="250" x2="170" y2="360"/><line x1="400" y1="250" x2="630" y2="360"/>
+  </g>
+  <line x1="400" y1="250" x2="400" y2="95" stroke="var(--arena)" stroke-width="5" stroke-dasharray="10 8"/>
+  <!-- insule: elipsă (partea de sus) + „rădăcina” de dedesubt -->
+  <g>
+    <path d="M330 260 Q400 330 470 260 Z" fill="#3A4660"/><ellipse cx="400" cy="255" rx="75" ry="34" fill="#DDE6F2"/>
+    <text x="400" y="260" text-anchor="middle" fill="#123" font-size="15">BAZA</text>
+    <path d="M130 150 Q190 205 250 150 Z" fill="#3A4660"/><ellipse cx="190" cy="145" rx="62" ry="27" fill="var(--scan)"/>
+    <text x="190" y="150" text-anchor="middle" fill="#0B1020" font-size="14">Scan Lab</text>
+    <path d="M550 150 Q610 205 670 150 Z" fill="#3A4660"/><ellipse cx="610" cy="145" rx="62" ry="27" fill="var(--brain)"/>
+    <text x="610" y="150" text-anchor="middle" fill="#0B1020" font-size="14">Brain Gym</text>
+    <path d="M110 370 Q170 425 230 370 Z" fill="#3A4660"/><ellipse cx="170" cy="365" rx="62" ry="27" fill="var(--balance)"/>
+    <text x="170" y="370" text-anchor="middle" fill="#0B1020" font-size="14">Balance Park</text>
+    <path d="M570 370 Q630 425 690 370 Z" fill="#3A4660"/><ellipse cx="630" cy="365" rx="62" ry="27" fill="var(--precision)"/>
+    <text x="630" y="370" text-anchor="middle" fill="#0B1020" font-size="14">Precision Track</text>
+    <path d="M345 100 Q400 150 455 100 Z" fill="#3A4660"/><ellipse cx="400" cy="95" rx="58" ry="25" fill="var(--arena)"/>
+    <text x="400" y="100" text-anchor="middle" fill="#0B1020" font-size="14">ARENA</text>
+    <!-- Shield Base: insulă cu scut, mai departe -->
+    <path d="M660 250 Q715 300 770 250 Z" fill="#3A4660"/><ellipse cx="715" cy="245" rx="52" ry="23" fill="var(--shield)"/>
+    <text x="715" y="250" text-anchor="middle" fill="#0B1020" font-size="13">Shield Base</text>
+    <line x1="475" y1="252" x2="662" y2="246" stroke="var(--cyan)" stroke-width="5" opacity=".5"/>
+  </g>
+  <text x="20" y="440" fill="#9AA8BC" font-size="13">Podurile se aprind pe rând: deblocarea zonelor se vede direct pe hartă</text>
+</svg>
+<div class="plusminus">
+  <div class="plus"><b>Merge bine</b><ul><li>Arată foarte bine în poze și în trailer, cu o identitate clară.</li><li>Deblocarea zonelor se vede pe hartă: un pod stins devine aprins.</li><li>Fiecare insulă are tema ei (culoare, obiecte, muzică).</li><li>Arena, sus, e ținta pe care o vezi de peste tot.</li></ul></div>
+  <div class="minus"><b>De avut grijă</b><ul><li>Copiii pot cădea de pe insule: trebuie margini sau un respawn blând.</li><li>Cere mai mult de modelat (insule, poduri, cer).</li></ul></div>
+</div>
+</div>
+
+<!-- B: Orașul-placă, pe niveluri -->
+<div class="card">
+<h2>B · Orașul din cip (placa de bază, pe niveluri)</h2>
+<p>Păstrăm tema de placă de bază, dar o facem oraș: componentele devin clădiri mari (procesorul e turnul din centru, memoriile sunt blocuri, condensatorii sunt stâlpi). Traseele devin străzi luminoase. Zonele stau pe niveluri diferite, legate cu rampe și lifturi, iar Arena e pe acoperișul procesorului.</p>
+<svg viewBox="0 0 800 460">
+  <rect width="800" height="460" fill="#0E1526"/>
+  <!-- placa, în perspectivă -->
+  <polygon points="80,300 400,150 720,300 400,450" fill="#1A2440" stroke="#50DCFF55" stroke-width="2"/>
+  <!-- străzi (trasee) -->
+  <g stroke="var(--cyan)" stroke-width="4" opacity=".8" fill="none">
+    <polyline points="400,300 250,225 180,260"/><polyline points="400,300 550,225 620,260"/>
+    <polyline points="400,300 400,380 330,415"/><polyline points="400,300 470,335 560,335"/>
+  </g>
+  <!-- clădiri-componente -->
+  <g>
+    <!-- procesorul: turnul din centru, cu Arena sus -->
+    <polygon points="360,300 400,280 440,300 400,320" fill="#2B3A5E"/>
+    <polygon points="360,300 360,200 400,180 400,280" fill="#223052"/><polygon points="440,300 440,200 400,180 400,280" fill="#2F4270"/>
+    <polygon points="360,200 400,180 440,200 400,220" fill="var(--arena)"/>
+    <text x="400" y="170" text-anchor="middle" fill="var(--arena)" font-size="14">ARENA (acoperiș)</text>
+    <!-- memorii (Scan Lab), nivel 1 -->
+    <polygon points="150,255 200,230 250,255 200,280" fill="var(--scan)"/><polygon points="150,255 150,240 200,215 250,240 250,255 200,230" fill="#3AB8D8"/>
+    <text x="200" y="300" text-anchor="middle" fill="var(--scan)" font-size="13">Scan Lab (memorii)</text>
+    <!-- Brain Gym, nivel 1 -->
+    <polygon points="560,255 610,230 660,255 610,280" fill="var(--brain)"/>
+    <text x="610" y="300" text-anchor="middle" fill="var(--brain)" font-size="13">Brain Gym (nuclee)</text>
+    <!-- Balance Park, jos -->
+    <polygon points="290,400 340,375 390,400 340,425" fill="var(--balance)"/>
+    <text x="300" y="445" text-anchor="middle" fill="var(--balance)" font-size="13">Balance Park (ventilator)</text>
+    <!-- Precision Track: traseu pe placă -->
+    <polyline points="480,340 530,315 580,340 630,315" stroke="var(--precision)" stroke-width="10" fill="none" stroke-linejoin="round"/>
+    <text x="600" y="370" text-anchor="middle" fill="var(--precision)" font-size="13">Precision Track (traseu)</text>
+    <!-- Shield Base: firewall-ul de la margine -->
+    <polygon points="660,300 720,300 720,270 660,270" fill="var(--shield)" opacity=".9"/>
+    <text x="700" y="260" text-anchor="middle" fill="var(--shield)" font-size="13">Shield Base (firewall)</text>
+    <!-- baza -->
+    <circle cx="400" cy="345" r="14" fill="#EEF3F8"/><text x="425" y="350" fill="#EEF3F8" font-size="13">BAZA</text>
+  </g>
+  <text x="20" y="440" fill="#9AA8BC" font-size="13">Mic în lume = tu ești cât un tranzistor</text>
+</svg>
+<div class="plusminus">
+  <div class="plus"><b>Merge bine</b><ul><li>Legat direct de tema AI și calculatoare: copilul e „în interiorul” computerului.</li><li>Folosim tot ce avem deja (cipuri, trasee, stilul neon).</li><li>Nivelurile dau înălțime și repere, iar Arena e vizibilă de oriunde.</li></ul></div>
+  <div class="minus"><b>De avut grijă</b><ul><li>E cel mai aproape de ce avem, deci pare mai puțin „nou”.</li><li>Rampele și lifturile trebuie făcute ușor de folosit pe telefon.</li></ul></div>
+</div>
+</div>
+
+<!-- C: Stație spațială / inel -->
+<div class="card">
+<h2>C · Stația Neuron (stație spațială în formă de inel)</h2>
+<p>O stație care orbitează în jurul unei planete, cu forma unui neuron: un nucleu central (baza, cu Atelierul) și brațe spre module (zonele). Prin ferestre se vede planeta. Arena e un modul-sferă prins sub stație, iar Shield Base e scutul de pe exteriorul inelului.</p>
+<svg viewBox="0 0 800 460">
+  <rect width="800" height="460" fill="#070B16"/>
+  <circle cx="700" cy="470" r="200" fill="#1E4C8C" opacity=".6"/><circle cx="700" cy="470" r="200" fill="none" stroke="#50DCFF" stroke-opacity=".3" stroke-width="6"/>
+  <g opacity=".5" fill="#fff"><circle cx="50" cy="40" r="1.5"/><circle cx="300" cy="30" r="1.5"/><circle cx="760" cy="60" r="1.5"/><circle cx="90" cy="400" r="1.5"/></g>
+  <!-- inelul -->
+  <circle cx="380" cy="230" r="170" fill="none" stroke="#2B3A5E" stroke-width="26"/>
+  <circle cx="380" cy="230" r="170" fill="none" stroke="var(--shield)" stroke-width="4" stroke-dasharray="30 14" opacity=".8"/>
+  <!-- brațe -->
+  <g stroke="#3A4C74" stroke-width="12">
+    <line x1="380" y1="230" x2="380" y2="60"/><line x1="380" y1="230" x2="527" y2="145"/><line x1="380" y1="230" x2="527" y2="315"/>
+    <line x1="380" y1="230" x2="380" y2="400"/><line x1="380" y1="230" x2="233" y2="315"/><line x1="380" y1="230" x2="233" y2="145"/>
+  </g>
+  <!-- nucleul -->
+  <circle cx="380" cy="230" r="46" fill="#DDE6F2"/><text x="380" y="235" text-anchor="middle" fill="#123" font-size="14">BAZA</text>
+  <!-- module -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="345" y="36" width="70" height="44" rx="10" fill="var(--scan)"/><text x="380" y="63" fill="#0B1020">Scan Lab</text>
+    <rect x="495" y="122" width="70" height="44" rx="10" fill="var(--brain)"/><text x="530" y="149" fill="#0B1020">Brain Gym</text>
+    <rect x="495" y="292" width="70" height="44" rx="10" fill="var(--balance)"/><text x="530" y="312" fill="#0B1020">Balance</text><text x="530" y="327" fill="#0B1020">Park</text>
+    <rect x="198" y="292" width="70" height="44" rx="10" fill="var(--precision)"/><text x="233" y="312" fill="#0B1020">Precision</text><text x="233" y="327" fill="#0B1020">Track</text>
+    <rect x="198" y="122" width="70" height="44" rx="10" fill="var(--shield)"/><text x="233" y="142" fill="#0B1020">Shield</text><text x="233" y="157" fill="#0B1020">Base</text>
+    <circle cx="380" cy="410" r="30" fill="var(--arena)"/><text x="380" y="415" fill="#0B1020">ARENA</text>
+  </g>
+  <text x="20" y="440" fill="#9AA8BC" font-size="13">Neuron: nucleu + brațe = o rețea neuronală pe care o poți străbate</text>
+</svg>
+<div class="plusminus">
+  <div class="plus"><b>Merge bine</b><ul><li>Forma de neuron e o metaforă AI pe care o poți explica: „ești într-o rețea neuronală”.</li><li>Toate zonele sunt la aceeași distanță de bază, deci drumuri scurte.</li><li>Atmosferă de SF, cu planeta care se vede pe fereastră.</li></ul></div>
+  <div class="minus"><b>De avut grijă</b><ul><li>Interioarele (holuri, module) cer mai multă muncă decât un teren deschis.</li><li>Spațiile închise se văd mai greu pe telefon: holurile trebuie să fie largi.</li></ul></div>
+</div>
+</div>
+
+<!-- D: Traseu de aventură -->
+<div class="card">
+<h2>D · Drumul robotului (traseu de aventură, ca o hartă de nivele)</h2>
+<p>O lume deschisă cu un singur drum luminos care șerpuiește prin ea, ca harta nivelelor dintr-un joc de mobil. Zonele stau pe drum, în ordinea în care se învață: date → antrenare → bias → precizie → siguranță → Arena. Fiecare porțiune are alt peisaj: pădure de date, deșert de circuite, oraș neon, fortăreață.</p>
+<svg viewBox="0 0 800 460">
+  <rect width="800" height="460" fill="#0E1526"/>
+  <!-- peisaje -->
+  <rect x="0" y="300" width="270" height="160" fill="#16322A"/><rect x="270" y="300" width="270" height="160" fill="#3A3220"/>
+  <rect x="540" y="160" width="260" height="300" fill="#2A1E3E"/><rect x="0" y="0" width="540" height="300" fill="#12203A"/>
+  <text x="20" y="450" fill="#6EC85A" font-size="12" opacity=".8">pădurea de date</text>
+  <text x="290" y="450" fill="#F5CD3C" font-size="12" opacity=".8">deșertul de circuite</text>
+  <text x="560" y="450" fill="#C07CFF" font-size="12" opacity=".8">orașul neon</text>
+  <text x="20" y="24" fill="#9AA8BC" font-size="12" opacity=".8">munții firewall</text>
+  <!-- drumul -->
+  <path d="M60 400 C200 400 160 300 300 330 S480 420 560 330 S700 200 600 170 S380 220 330 120 S460 50 640 60"
+        fill="none" stroke="var(--cyan)" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+  <!-- zone pe drum -->
+  <g font-size="13" text-anchor="middle">
+    <circle cx="60" cy="400" r="18" fill="#EEF3F8"/><text x="60" y="438" fill="#EEF3F8">BAZA</text>
+    <circle cx="210" cy="355" r="18" fill="var(--scan)"/><text x="210" y="320" fill="var(--scan)">1 Scan Lab</text>
+    <circle cx="420" cy="385" r="18" fill="var(--brain)"/><text x="420" y="425" fill="var(--brain)">2 Brain Gym</text>
+    <circle cx="610" cy="260" r="18" fill="var(--balance)"/><text x="680" y="265" fill="var(--balance)">3 Balance Park</text>
+    <circle cx="470" cy="190" r="18" fill="var(--precision)"/><text x="470" y="230" fill="var(--precision)">4 Precision Track</text>
+    <circle cx="370" cy="95" r="18" fill="var(--shield)"/><text x="300" y="80" fill="var(--shield)">5 Shield Base</text>
+    <circle cx="640" cy="60" r="24" fill="var(--arena)"/><text x="720" y="65" fill="var(--arena)">ARENA</text>
+  </g>
+</svg>
+<div class="plusminus">
+  <div class="plus"><b>Merge bine</b><ul><li>Progresul e cel mai clar: vezi unde ești și ce urmează.</li><li>Copiii de 8–10 ani nu se pierd niciodată: un singur drum.</li><li>Variația de peisaj face explorarea interesantă.</li><li>Se potrivește cu deblocarea zonelor, care e deja pe listă.</li></ul></div>
+  <div class="minus"><b>De avut grijă</b><ul><li>E liniar: copiii care au mai jucat nu pot sări direct la zona preferată. O soluție: teleport rapid din bază spre zonele deja deblocate.</li><li>Harta iese mare, deci mult de construit.</li></ul></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Recomandarea mea</h2>
+<p><b>A (insulele), cu ce e mai bun din D:</b> insulele așezate în ordinea lecțiilor, iar podurile se aprind pe rând, deci se vede clar ce urmează. Se poate face și în pași: întâi baza și 2 insule, apoi restul. Tema de placă de bază (cipuri, trasee) rămâne în detaliile insulelor, ca să nu pierdem stilul Punctul IT.</p>
+<p>Dacă vrei ceva mai legat de AI, <b>C (neuronul)</b> are povestea cea mai bună de spus la ore.</p>
+</div>
+</main>
+</body>
+</html>

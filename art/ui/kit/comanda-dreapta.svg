@@ -1,0 +1,5 @@
+<!-- Iconița comenzii „Dreapta” (albă): o săgeată care urcă și cotește spre dreapta. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <path d="M18 58 V30 Q18 22 26 22 H38" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M56 22 L36 6 V38 Z" fill="#FFFFFF"/>
+</svg>

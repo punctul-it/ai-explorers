@@ -1,0 +1,32 @@
+<!-- Butonul principal (9-slice): cyan, colțuri tăiate, reflexie sus, margine mai închisă jos
+     (pare apăsabil), o strălucire ușoară și o umbră dedesubt. Fața butonului e între y=10 și
+     y=74; jos rămân 26px pentru grosime și umbră (textul se centrează pe față).
+     În Roblox (PNG-ul la rezoluție dublă): SliceCenter = Rect(68, 56, 412, 124). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="100" viewBox="0 0 240 100">
+  <defs>
+    <linearGradient id="umplere" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8CEBFF"/>
+      <stop offset="0.55" stop-color="#50DCFF"/>
+      <stop offset="1" stop-color="#2BB8E8"/>
+    </linearGradient>
+    <filter id="stralucire" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feFlood flood-color="#50DCFF" flood-opacity="0.45"/>
+      <feComposite in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="umbra" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+  <!-- umbra de sub buton -->
+  <path d="M30 26 H210 L226 42 V74 L210 90 H30 L14 74 V42 Z" fill="#050A14" opacity="0.5" filter="url(#umbra)"/>
+  <g filter="url(#stralucire)">
+    <!-- marginea de jos, mai închisă: dă grosime butonului -->
+    <path d="M26 14 H214 L230 30 V64 L214 80 H26 L10 64 V30 Z" fill="#1591C2"/>
+    <!-- fața butonului -->
+    <path d="M26 10 H214 L230 26 V58 L214 74 H26 L10 58 V26 Z" fill="url(#umplere)"/>
+  </g>
+  <!-- reflexia de sus -->
+  <path d="M28 13 H212 L222 23 H18 Z" fill="#FFFFFF" opacity="0.45"/>
+</svg>

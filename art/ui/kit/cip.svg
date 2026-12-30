@@ -1,0 +1,25 @@
+﻿<!-- Cipul (9-slice): un bloc de comandă, exemplu sau filtru, apăsabil. E desenat în alb și
+     gri, ca să primească orice culoare în Roblox prin ImageColor3 (bleumarin pentru
+     comenzi, roșu/albastru/... pentru exemplele colorate). Colțuri tăiate ca în restul
+     kitului, grosime jos și umbră. Fața e între y=6 și y=58; jos rămân 22px.
+     Conturul luminos e o imagine separată, cip-contur.svg, pusă peste (nu se colorează).
+     În Roblox (PNG-ul la rezoluție dublă): SliceCenter = Rect(32, 32, 208, 100), SliceScale 0.4. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+  <defs>
+    <linearGradient id="fata" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#C9D0DA"/>
+    </linearGradient>
+    <filter id="umbra" x="-20%" y="-40%" width="140%" height="190%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <!-- umbra -->
+  <path d="M16 16 H104 L114 26 V62 L104 72 H16 L6 62 V26 Z" fill="#000000" opacity="0.45" filter="url(#umbra)"/>
+  <!-- grosimea -->
+  <path d="M14 10 H106 L114 18 V56 L106 64 H14 L6 56 V18 Z" fill="#7C8696"/>
+  <!-- fața -->
+  <path d="M14 6 H106 L114 14 V50 L106 58 H14 L6 50 V14 Z" fill="url(#fata)"/>
+  <!-- lumina de sus -->
+  <path d="M15 8 H105 L110 13 H10 Z" fill="#FFFFFF"/>
+</svg>

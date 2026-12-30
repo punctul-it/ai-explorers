@@ -1,0 +1,6 @@
+<!-- Iconița comenzii „Sari” (albă): un arc de săritură peste o groapă. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <path d="M8 56 H22 M42 56 H56" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M12 46 Q30 4 46 32" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M56 46 L38 38 L52 24 Z" fill="#FFFFFF"/>
+</svg>
